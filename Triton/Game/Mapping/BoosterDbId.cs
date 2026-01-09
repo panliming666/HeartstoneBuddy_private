@@ -1,0 +1,18 @@
+namespace Triton.Game.Mapping
+{
+	public enum BoosterDbId
+	{
+		INVALID = 0,
+		CLASSIC = 1,
+		GOBLINS_VS_GNOMES = 9,
+		THE_GRAND_TOURNAMENT = 10,
+		OLD_GODS = 11,
+		FIRST_PURCHASE = 17,
+		SIGNUP_INCENTIVE = 18,
+		MEAN_STREETS = 19,
+		UNGORO = 20,
+		FROZEN_THRONE = 21,
+		GOLDEN_CLASSIC_PACK = 23,
+		KOBOLDS_CATACOMBS = 30
+	}
+}

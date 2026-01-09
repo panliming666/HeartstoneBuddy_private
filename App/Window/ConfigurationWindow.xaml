@@ -1,0 +1,7 @@
+﻿<Window x:Class="Hearthbuddy.Windows.ConfigurationWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:settings="clr-namespace:Triton.Bot.Settings;assembly=Hearthbuddy" Title="Configuration Window" ResizeMode="NoResize" Topmost="True" Height="148" Width="319" WindowStartupLocation="CenterScreen" xmlns:windows="clr-namespace:Hearthbuddy.Windows" Loaded="method_1">
+  <Grid DataContext="{x:Static settings:GlobalSettings.Instance}" Background="{StaticResource LightBrush}">
+    <ComboBox Name="comboBox_0" Margin="10,10,83,0" VerticalAlignment="Top" ToolTip="The configuration name used to load/save settings." IsEditable="True" IsSynchronizedWithCurrentItem="True" ItemsSource="{Binding Configurations}" SelectedItem="{Binding LastUsedConfiguration}" />
+    <Button x:Name="button_0" Content="Select" IsDefault="True" Width="Auto" Margin="235,10,20,0" VerticalAlignment="Top" Height="22" Click="button_0_Click" />
+    <TextBlock Text="Select an existing configuration or type a new configuration's name to use for bot settings. Please only use alphanumeric/underscore/dash characters (A-Z, a-z, 0-9, _, -)" HorizontalAlignment="Left" Margin="10,35,0,0" VerticalAlignment="Top" Width="283" Height="75" TextWrapping="Wrap" Foreground="#FFFFFFFF" />
+  </Grid>
+</Window>

@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="SettingsGroupboxText"><value>Settings</value></data>
+  <data name="BotStartingMessage"><value>Starting the bot!</value></data>
+  <data name="UpdateVersionPulledBack"><value>The version you are using has been pulled back for some reason. If you are having issues and would like to roll back to previous stable version, please click yes.</value></data>
+  <data name="UpdateVersionPulledBackMessageCaption"><value>This version has been pulled back</value></data>
+  <data name="WinsLossesTotalStatusLabelText"><value>{0}% Winrate | {1} Wins | {2} Losses | {3} Total</value></data>
+  <data name="ExpertAICheckboxText"><value>Expert AI</value></data>
+  <data name="StopButtonText"><value>Stop</value></data>
+  <data name="StartButtonText"><value>Start</value></data>
+  <data name="Start"><value>Start</value></data>
+  <data name="RandomDeckCheckBoxText"><value>Random deck</value></data>
+  <data name="ArenaCheckboxText"><value>Arena (150g+)</value></data>
+  <data name="RunsForStatusLabelText"><value>Bot runs for {0}</value></data>
+  <data name="LoadingWithElipsis"><value>Loading...</value></data>
+  <data name="PracticeCheckboxText"><value>Practice</value></data>
+  <data name="Hearthbuddy_is_up_to_date_"><value>Hearthbuddy is up to date!</value></data>
+  <data name="UpdateDownloadUpdaterFailed"><value>Could not download the updater, please update manually!</value></data>
+  <data name="BotStoppedMessage"><value>Bot has stopped.</value></data>
+  <data name="RankedPvpCheckboxText"><value>Ranked PVP</value></data>
+  <data name="CustomDeck"><value>Custom deck</value></data>
+  <data name="RushCheckboxText"><value>Rush profile</value></data>
+  <data name="Stop"><value>Stop</value></data>
+  </root>

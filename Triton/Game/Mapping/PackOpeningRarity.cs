@@ -1,0 +1,12 @@
+namespace Triton.Game.Mapping
+{
+	public enum PackOpeningRarity
+	{
+		NONE,
+		COMMON,
+		UNCOMMON,
+		RARE,
+		EPIC,
+		LEGENDARY
+	}
+}

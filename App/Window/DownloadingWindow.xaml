@@ -1,0 +1,12 @@
+<Window x:Class="Hearthbuddy.Windows.DownloadingWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Name="DownloaderWindow" Title="Buddyupdater Downloader" Height="75" Width="311" ShowInTaskbar="False" WindowStartupLocation="CenterScreen" Topmost="True" ResizeMode="NoResize" xmlns:windows="clr-namespace:Hearthbuddy.Windows" Loaded="downloadingWindow_0_Loaded">
+    <Grid Margin="0,0,-6,0" Background="{StaticResource LightBrush}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+            <ColumnDefinition Width="0*" />
+        </Grid.ColumnDefinitions>
+        <TextBlock Margin="10,10,0,-15" Foreground="#FFFFFFFF" TextWrapping="Wrap" VerticalAlignment="Top" Height="39" Width="285" HorizontalAlignment="Left">
+      <Run Text="The Buddyupdater is now downloading. " />
+      <Run Text="Please wait..." />
+        </TextBlock>
+    </Grid>
+</Window>

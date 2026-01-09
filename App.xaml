@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Application x:Class="Hearthbuddy.App" 
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+             xmlns:hearthbuddy="clr-namespace:Hearthbuddy"
+             StartupUri="./App/Window/ConfigurationWindow.xaml">
+    <Application.Resources>
+        <ResourceDictionary Source="./App/Themes.xaml" />
+    </Application.Resources>
+</Application>

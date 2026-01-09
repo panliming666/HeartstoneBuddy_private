@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "Hearthbuddy": {
+      "commandName": "Project",
+      "commandLineArgs": "-autostart"
+    }
+  }
+}

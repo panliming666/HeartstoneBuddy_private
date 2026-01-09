@@ -1,0 +1,12 @@
+namespace Triton.Game.Mapping
+{
+	public enum TAG_RARITY
+	{
+		INVALID,
+		COMMON,
+		FREE,
+		RARE,
+		EPIC,
+		LEGENDARY
+	}
+}

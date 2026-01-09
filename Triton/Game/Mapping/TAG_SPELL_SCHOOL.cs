@@ -1,0 +1,15 @@
+namespace Triton.Game.Mapping
+{
+	public enum TAG_SPELL_SCHOOL
+	{
+		NONE,
+		ARCANE,
+		FIRE,
+		FROST,
+		NATURE,
+		HOLY,
+		SHADOW,
+		FEL,
+		PHYSICAL_COMBAT
+	}
+}

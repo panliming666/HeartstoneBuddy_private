@@ -1,0 +1,35 @@
+namespace Triton.Game.Mapping
+{
+	public enum TAG_CLASS
+	{
+		INVALID,
+		// Token: 0x0400EEA3 RID: 61091
+		DEATHKNIGHT,
+		// Token: 0x0400EEA4 RID: 61092
+		DRUID,
+		// Token: 0x0400EEA5 RID: 61093
+		HUNTER,
+		// Token: 0x0400EEA6 RID: 61094
+		MAGE,
+		// Token: 0x0400EEA7 RID: 61095
+		PALADIN,
+		// Token: 0x0400EEA8 RID: 61096
+		PRIEST,
+		// Token: 0x0400EEA9 RID: 61097
+		ROGUE,
+		// Token: 0x0400EEAA RID: 61098
+		SHAMAN,
+		// Token: 0x0400EEAB RID: 61099
+		WARLOCK,
+		// Token: 0x0400EEAC RID: 61100
+		WARRIOR,
+		// Token: 0x0400EEAD RID: 61101
+		DREAM,
+		// Token: 0x0400EEAE RID: 61102
+		NEUTRAL,
+		// Token: 0x0400EEAF RID: 61103
+		WHIZBANG,
+		// Token: 0x0400EEB0 RID: 61104
+		DEMONHUNTER
+	}
+}

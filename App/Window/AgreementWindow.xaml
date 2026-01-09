@@ -1,0 +1,25 @@
+﻿<Window x:Class="windows.AgreementWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:windows"
+        mc:Ignorable="d" WindowStartupLocation="CenterScreen"
+        Title="AgreementWindow" Height="350" Width="615.5">
+    <Grid Background="Black" Margin="0,0,0,2">
+        <TextBlock  Background="Black" Text="第二百八十六条违反国家规定，对计算机信息系统功能进行删除、修改、增加、干扰，造成计算机信息系统不能正常运行，
+后果严重的，处五年以下有期徒刑或者拘役;后果特别严重的,处五年以上有期徒刑。&#x000A;
+违反国家规定，对计算机信息系统中存储、处理或者传输的数据和应用程序进行删除、修改、增加的操作,
+后果严重的,依照前款的规定处罚。&#x000A;
+故意制作、传播计算机病毒等破坏性程序，影响计算机系统正常运行，后果严重的，依照第一款的规定处罚。&#x000A;&#x000A;
+请仔细阅读上述法律，本软件和源代码只是为了研究c#学习交流使用，属于中性软件，，如果恶意用于违法行为，由使用者负责&#x000A;&#x000A;
+协议：&#x000A;
+使用者承认本软件属于中性软件，且仅为了学习交流而下载和使用，使用本软件触犯任何法律愿意自行承担后果！&#x000A;
+如果不同意请不要下载和使用本软件
+
+" HorizontalAlignment="Left" Margin="10,20,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="588" Foreground="#FFFFFFFF" Height="208" />
+        <Button Name="button_0" Content="同意" HorizontalAlignment="Left" Margin="164,252,0,0" VerticalAlignment="Top" Width="94" Click="Agree_Click" Height="30" RenderTransformOrigin="0.516,-1.033" />
+        <Button Name="button_1" Content="不同意" HorizontalAlignment="Left" Margin="350,252,0,0" VerticalAlignment="Top" Width="88" Click="Disagree_Click" Height="31" RenderTransformOrigin="1.125,0.484" />
+
+    </Grid>
+</Window>

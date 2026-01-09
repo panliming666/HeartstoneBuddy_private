@@ -1,0 +1,172 @@
+Triton-game-Mapping-Actor.cs  
+
+核心功能
+​卡牌视觉管理​
+处理卡牌各部件渲染：卡面/卡背材质、肖像框、稀有度宝石、职业图标、精英标识等
+支持不同稀有度（普通/稀有/史诗/传说）的纹理偏移和颜色配置
+多职业旗帜显示（MultiClassBannerTransition）
+卡背动态更新（考虑阵营和拖动效果）
+
+​数据绑定​
+关联Card和Entity数据对象
+处理Premium（黄金卡）特效
+管理实体属性：费用、攻击力、生命值、护甲值等
+
+​状态控制​
+Actor状态机管理（ActorStateMgr）
+支持强制空闲状态、碰撞体开关
+显示/隐藏控制（包含法术特效管理）
+
+​特效系统​
+法术表(SpellTable)管理：加载/激活法术（如嘲讽、护甲效果）
+支持缺失卡牌特效、幽灵卡效果
+材质着色器动画控制（UberShaderController）
+
+​动态文本管理​
+UberText组件控制数值显示（自动颜色变化：绿/红/白）
+名称/种族/技能文本更新
+秘密任务文本的特殊处理
+
+​资源管理​
+肖像纹理动态加载与覆盖
+材质效果初始化（SeedMaterialEffects）
+护甲法术的异步加载（LoadArmorSpell）
+关键组件
+
+
+// 核心引用
+Card m_card; // 关联的卡牌数据
+Entity m_entity; // 游戏实体数据
+SpellTable m_spellTable; // 法术效果控制器
+
+// 视觉元素
+GameObject m_cardMesh; // 卡牌模型
+MeshRenderer m_meshRenderer; // 主渲染器
+UberText m_costTextMesh; // 费用文本
+GemObject m_attackObject; // 攻击力宝石
+
+// 特效相关
+GameObject m_missingCardEffect; // 缺失卡特效
+ArmorSpell m_armorSpell; // 护甲值特效
+ProjectedShadow m_projectedShadow; // 投影效果
+主要方法体系
+
+​生命周期​
+Awake()：组件初始化
+Init()：完整初始化流程
+Destroy()：资源释放
+
+​状态控制​
+SetActorState()：切换状态（战斗/空闲等）
+Show()/Hide()：显示控制核心方法
+ToggleForceIdle()：强制空闲状态
+
+​视觉效果​
+UpdateMaterials()：更新所有材质
+UpdateCardColor()：动态调整卡牌颜色
+UpdatePremiumComponents()：黄金卡特效
+
+​数据同步​
+UpdateTextComponents()：同步文本与实体数据
+UpdateMinionStatsImmediately()：即时更新随从属性
+
+​特效控制​
+LoadSpell()：加载指定类型法术
+ActivateSpellBirthState()：激活出生动画
+DeactivateAllSpells()：停用所有法术
+
+特殊机制
+​材质混合系统​：通过LightingBlend控制材质光照混合度
+​动态肖像管理​：支持纹理覆盖(m_portraitTextureOverride)
+​多层级渲染控制​：独立管理卡面/卡背/肖像的材质索引
+​事件监听​：法术状态变化响应（OnSpellStateStarted）
+
+设计特点
+​模块化结构​：各视觉组件独立引用，便于扩展
+​数据驱动​：通过EntityDef/Entity动态更新状态
+​资源异步加载​：护甲等特效按需加载
+​状态隔离​：通过ActorStateMgr管理复杂状态转换
+​跨系统集成​：兼容历史记录系统（HistoryCard）
+
+该类作为卡牌游戏实体渲染的核心控制器，实现了从数据到视觉表现的完整映射，支持高度可定制的卡牌外观和复杂的游戏特效需求。
+
+
+Triton-game-Client.cs
+
+主要实现了鼠标操作的模拟功能，包含以下核心内容：
+
+一、基础鼠标操作模块
+二、坐标转换系统
+三、路径生成算法（多版本实验）
+四、辅助功能模块
+
+展示了游戏自动化中典型的人机交互模拟实现，结合了3D坐标转换、运动路径算法和反检测机制
+
+（改打牌速度文件）
+
+
+Triton-game-HSCard.cs
+
+1.类结构与基础属性：
+HSCard类封装了《炉石传说》卡牌的核心逻辑，内部持有Entity对象（Entity_0）作为数据源
+提供40+个属性获取卡牌状态：
+基础数值：Health/Attack/Cost/Durability
+卡牌类型：IsHero/IsMinion/IsSpell等
+关键词状态：HasTaunt/HasCharge/HasDivineShield等
+位置信息：ZonePosition/ControllerId
+扩展属性：CurrentVitality/DefHealth等
+交互状态：CanAttack/CanBeTargeted等
+
+2.核心功能方法：
+Pickup():
+
+使用信号量控制并发（SemaphoreSlim）
+通过DoGrab()执行卡牌抓取
+300ms超时检测，记录抓取成功/失败日志
+异步等待HeldCard状态确认
+Use系列方法：
+
+UseOn(Card): 计算目标中心坐标，模拟人类光标移动后点击
+UseAt(int): 根据战场位置计算放置坐标，处理边界情况（空战场/超限插槽）
+Use(Vector2i): 使用贝塞尔曲线生成光标路径，动态调整移动速度，末端快速释放
+
+3.战斗系统：
+DoAttack(): 调用底层Card.DoAttack执行攻击指令
+DoTarget(): 通过游戏API进行目标选择
+CancelTarget(): 中断当前目标选择过程
+
+4.辅助机制：
+属性转换：AttachedEntitiesIds/AttachedCards将附属实体转换为HSCard列表
+标签系统：GetTag()方法访问GAME_TAG枚举的原始数据
+状态检测：通过ActorStateType判断卡牌是否可交互（CARD_PLAYABLE等状态）
+
+5.人机交互模拟：
+MoveCursorHumanLike(): 模拟人类非直线光标移动
+操作延迟：Coroutine.Sleep实现自然延迟（250ms点击间隔）
+贝塞尔路径：Use()方法中的曲线移动算法（GenerateBezierPoints）
+
+6.异常处理与日志：
+使用log4net进行详细日志记录（ilog_0）
+关键操作包含超时检测（CheckHeldCardAsync）
+边界情况处理（UseAt的空战场逻辑）
+
+7.底层交互：
+通过Triton.Game.Mapping访问游戏内部对象
+坐标转换：WorldToScreenPoint处理3D坐标到屏幕坐标
+输入模拟：InputManager控制鼠标点击/释放
+
+8.特殊机制：
+磁力机制：IsMagnet属性
+过载/连击：HasOverload/HasCombo
+法术强度：HasSpellPower及相关影响
+沉默状态：IsSilenced
+代码结构特点：
+
+大量使用LINQ进行集合操作（AttachedEntitiesIds等）
+异步编程模型（async/await）
+条件编译指令（CompilerGenerated）
+密封类优化（Class241）
+扩展方法封装游戏API
+该实现深度整合了游戏底层API，在保证功能完整性的同时，通过多种人机交互模拟技术使自动化操作更接近真实玩家行为。
+
+（我拿来改抓牌速度）

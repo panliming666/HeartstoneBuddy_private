@@ -1,0 +1,17 @@
+namespace Triton.Game.Mapping
+{
+	public enum SpellClassTag
+	{
+		NONE,
+		DEATHKNIGHT,
+		DRUID,
+		HUNTER,
+		MAGE,
+		PALADIN,
+		PRIEST,
+		ROGUE,
+		SHAMAN,
+		WARLOCK,
+		WARRIOR
+	}
+}

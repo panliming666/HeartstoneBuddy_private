@@ -1,0 +1,10 @@
+namespace Triton.Game.Mapping
+{
+	public enum DeckSourceType
+	{
+		DECK_SOURCE_TYPE_UNKNOWN,
+		DECK_SOURCE_TYPE_NORMAL,
+		DECK_SOURCE_TYPE_TEMPLATE,
+		DECK_SOURCE_TYPE_BASIC_DECK
+	}
+}

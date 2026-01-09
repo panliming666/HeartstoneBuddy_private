@@ -1,0 +1,14 @@
+﻿<Window x:Class="Hearthbuddy.Windows.UpdateWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Hearthbuddy Update Available" Height="350" Width="430" WindowStartupLocation="CenterScreen" ResizeMode="NoResize" Topmost="True" xmlns:windows="clr-namespace:Hearthbuddy.Windows" Loaded="method_0" MouseMove="method_1">
+    <Grid Background="{StaticResource LightBrush}">
+        <TextBlock Text="There is a new version of Hearthbuddy available. Would you like to update now?" HorizontalAlignment="Left" Margin="10,20,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="402" Foreground="#FFFFFFFF" />
+        <RichTextBox Name="richTextBox_0" HorizontalAlignment="Left" Height="207" Margin="10,66,0,0" VerticalAlignment="Top" Width="402" IsReadOnly="True" Foreground="#FFFFFFFF" ForceCursor="True" ScrollViewer.VerticalScrollBarVisibility="Auto">
+            <FlowDocument>
+                <Paragraph>
+                    <Run Text="Changelog: " />
+                </Paragraph>
+            </FlowDocument>
+        </RichTextBox>
+        <Button Name="button_0" Content="Yes" HorizontalAlignment="Left" Margin="118,290,0,0" VerticalAlignment="Top" Width="75" Click="button_0_Click" />
+        <Button Name="button_1" Content="No (60)" HorizontalAlignment="Left" Margin="231,290,0,0" VerticalAlignment="Top" Width="75" Click="button_1_Click" />
+    </Grid>
+</Window>

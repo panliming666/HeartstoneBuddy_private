@@ -1,0 +1,21 @@
+namespace Triton.Game.Mapping
+{
+	public enum HeroDbId
+	{
+		INVALID,
+		GARROSH,
+		THRALL,
+		VALEERIA,
+		UTHER,
+		REXXAR,
+		MALFURION,
+		GULDAN,
+		JAINA,
+		ANDUIN,
+		MAGNI,
+		ALLERIA,
+		MEDIVH,
+		LIADRIN,
+		KHADGAR
+	}
+}
